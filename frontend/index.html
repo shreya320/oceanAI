@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Architect</title>
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load custom styles for enhanced aesthetics -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#4f46e5', // Indigo-600
+                        'secondary': '#10b981', // Emerald-500
+                        'accent': '#f97316', // Orange-500
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans antialiased bg-gray-50">
+
+    <div class="max-w-4xl mx-auto p-4 md:p-8">
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 md:text-5xl header-title">
+                AI Document Architect
+            </h1>
+            <p class="text-gray-500 mt-2 text-lg">Guided configuration for your next professional presentation.</p>
+        </header>
+
+        <!-- Main Configuration Card -->
+        <div id="configCard" class="bg-white p-6 md:p-10 rounded-2xl custom-card">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">
+                New Presentation Configuration
+            </h2>
+
+            <!-- Step 1: Document Type and Topic -->
+            <div id="step1">
+                <div class="space-y-6">
+                    <!-- Project Title Input -->
+                    <div>
+                        <label for="projectTitle" class="input-label">Project Title</label>
+                        <input type="text" id="projectTitle" placeholder="e.g., Q3 Marketing Strategy Review"
+                            class="text-input">
+                    </div>
+
+                    <!-- Document Type Selector -->
+                    <div class="relative">
+                        <label for="docType" class="input-label">Document Type</label>
+                        <select id="docType" class="text-input appearance-none bg-white pr-8" onchange="updateUI()">
+                            <option value="docx">Word Document (.docx)</option>
+                            <option value="pptx" selected>PowerPoint Presentation (.pptx)</option>
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                                </svg>
+                        </div>
+                    </div>
+
+                    <!-- Main Topic/Prompt -->
+                    <div>
+                        <label for="mainTopic" class="input-label">Main Topic / Core Prompt</label>
+                        <textarea id="mainTopic" rows="3"
+                            placeholder="A market analysis of the EV industry in 2025, focusing on battery technology and consumer adoption rates."
+                            class="text-input"></textarea>
+                    </div>
+
+                    <div id="pptxOptions">
+                        <label for="slideCount" class="input-label">Number of Slides (Min 3 / Max 20)</label>
+                        <input type="number" id="slideCount" value="6" min="3" max="20"
+                            class="w-24 p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary text-center">
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-end">
+                    <button id="nextStepBtn" onclick="generateTemplate()" class="primary-btn">
+                        <svg class="animate-spin h-5 w-5 mr-3 hidden" id="spinner1" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        <span id="btnText1">AI-Suggest Outline / Slides</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Template Refinement (Hidden until generated) -->
+            <div id="step2" class="hidden">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                        </path>
+                    </svg>
+                    Refine Suggested Slide Titles
+                </h3>
+
+                <!-- Slide Title List -->
+                <div id="slideList" class="space-y-4 pt-4">
+                    <!-- Slide title inputs will be injected here by script.js -->
+                </div>
+
+                <div class="mt-10 flex justify-between items-center">
+                    <button onclick="resetConfiguration()" class="secondary-btn-outline">
+                        &larr; Back to Configuration
+                    </button>
+                    <button id="generateContentBtn" onclick="generateContent()" class="accent-btn">
+                        <svg class="animate-spin h-5 w-5 mr-3 hidden" id="spinner2" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        <span id="btnText2">Generate Final Content</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="messageArea" class="mt-6">
+        </div>
+        <div id="downloadSection" class="hidden mt-6 flex gap-4">
+            <button id="downloadDocBtn" class="primary-btn">Download as DOCX</button>
+            <button id="downloadPptBtn" class="accent-btn">Download as PPTX</button>
+        </div>
+
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
